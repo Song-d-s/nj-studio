@@ -66,6 +66,8 @@ Drop any folder from [`skills/`](skills/README.md) into your coding agent's skil
 - **Python** 3.10+
 - **FFmpeg** available on `PATH`
 
+See [`docs/setup.md`](docs/setup.md) for Windows, macOS, and Linux installation steps and a first check.
+
 ### Install
 
 ```bash
