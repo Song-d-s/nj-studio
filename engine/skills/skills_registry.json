@@ -1,0 +1,134 @@
+{
+  "version": "13.3",
+  "description": "NJ Studio OS v13.3 - 12-Skill Utility & Motion-FX Suite Registry",
+  "motionPacks": [
+    {
+      "id": "kinetic_transitions_pack",
+      "name": "Kinetic Transitions Pack",
+      "path": "engine/v13/KineticTransitions.tsx",
+      "exports": [
+        "KineticTransition",
+        "WhipPanTransition",
+        "IrisPortalTransition",
+        "ShutterFlashTransition",
+        "SplitWipeTransition",
+        "MatchScaleTransition",
+        "ImpactStrobeTransition"
+      ],
+      "types": ["whip_pan", "iris_portal", "shutter_flash", "split_wipe", "match_scale", "impact_strobe"],
+      "defaultDurationFrames": 8,
+      "maxMotionBlurFrames": 3,
+      "easing": "violentSnap",
+      "skill": "kinetic_transitions_pack"
+    },
+    {
+      "id": "popup_effects_pack",
+      "name": "Popup Effects Pack",
+      "path": "engine/v13/PopupEffects.tsx",
+      "exports": [
+        "GlassStatPopup",
+        "AnimatedChecklistCard",
+        "VoxHighlighterSwipe",
+        "FloatingProofPill",
+        "ComparisonBarCard",
+        "CleanNameplate"
+      ],
+      "springConfigs": {
+        "pop": { "damping": 14, "stiffness": 160, "mass": 0.6 },
+        "card": { "damping": 16, "stiffness": 140, "mass": 0.9 }
+      },
+      "skill": "popup_effects_pack"
+    },
+    {
+      "id": "zoom_and_camera_fx",
+      "name": "Zoom & Camera FX",
+      "path": "engine/v13/ZoomCameraFX.tsx",
+      "exports": [
+        "TalkingHeadPunchIn",
+        "RegionScreenZoom",
+        "CrashZoomImpact",
+        "FreezeFramePunch"
+      ],
+      "skill": "zoom_and_camera_fx"
+    }
+  ],
+  "utilitySkills": [
+    {
+      "id": "caption_qa",
+      "name": "Caption QA",
+      "path": "engine/skills/caption_qa/cli.py",
+      "skillDoc": "engine/skills/caption_qa/SKILL.md",
+      "cli": "python -m engine.skills.caption_qa.cli",
+      "description": "Validates captions for em/en dash ban, token spacing, rank chunk boundaries, monotonic timing, chunk gaps, no chunks[0] fallback",
+      "exitCodes": { "0": "pass", "1": "fail", "2": "input error" }
+    },
+    {
+      "id": "generate_cue_sheet",
+      "name": "Generate Cue Sheet",
+      "path": "engine/skills/generate_cue_sheet/cli.py",
+      "skillDoc": "engine/skills/generate_cue_sheet/SKILL.md",
+      "cli": "python -m engine.skills.generate_cue_sheet.cli",
+      "description": "Generates frame-accurate cue sheets from Whisper words.json + beat markers with SFX cues, music duck schedule, transition triggers"
+    },
+    {
+      "id": "asset_inventory",
+      "name": "Asset Inventory",
+      "path": "engine/skills/asset_inventory/cli.py",
+      "skillDoc": "engine/skills/asset_inventory/SKILL.md",
+      "cli": "python -m engine.skills.asset_inventory.cli",
+      "description": "Scans asset vault, produces deduplicated manifest with SHA256, ffprobe media metadata, style pack tagging, duplicate detection"
+    },
+    {
+      "id": "render_audit",
+      "name": "Render Audit",
+      "path": "engine/skills/render_audit/cli.py",
+      "skillDoc": "engine/skills/render_audit/SKILL.md",
+      "cli": "python -m engine.skills.render_audit.cli",
+      "description": "Runs 10 QA gates on rendered MP4: A/V sync, loudness, vocal presence, black frames, watermarks, B-roll motion, WCAG contrast, loop seam, contact sheet, caption hygiene",
+      "gates": ["1", "2", "2.5", "3", "4", "4.5", "4.8", "5", "6", "6.5"]
+    },
+    {
+      "id": "loudness_normalize",
+      "name": "Loudness Normalize",
+      "path": "engine/skills/loudness_normalize/cli.py",
+      "skillDoc": "engine/skills/loudness_normalize/SKILL.md",
+      "cli": "python -m engine.skills.loudness_normalize.cli",
+      "description": "Two-pass EBU R128 normalization to -14.0 LUFS ±0.5, TP ≤ -1.0 dBTP. Supports multi-bus mixing with sidechain ducking"
+    },
+    {
+      "id": "sync_offset_calc",
+      "name": "Sync Offset Calc",
+      "path": "engine/skills/sync_offset_calc/cli.py",
+      "skillDoc": "engine/skills/sync_offset_calc/SKILL.md",
+      "cli": "python -m engine.skills.sync_offset_calc.cli",
+      "description": "Calculates A/V sync offset via cross-correlation, outputs frame-accurate offset for remuxing"
+    },
+    {
+      "id": "safe_zone_check",
+      "name": "Safe Zone Check",
+      "path": "engine/skills/safe_zone_check/cli.py",
+      "skillDoc": "engine/skills/safe_zone_check/SKILL.md",
+      "cli": "python -m engine.skills.safe_zone_check.cli",
+      "description": "Validates content placement within platform safe zones (9:16, 16:9, 4:5, 1:1)"
+    },
+    {
+      "id": "ai_disclosure",
+      "name": "AI Disclosure",
+      "path": "engine/skills/ai_disclosure/cli.py",
+      "skillDoc": "engine/skills/ai_disclosure/SKILL.md",
+      "cli": "python -m engine.skills.ai_disclosure.cli",
+      "description": "Generates and embeds AI content disclosure metadata (C2PA-ish) for Google Flow and synthetic media"
+    },
+    {
+      "id": "palette_enforce",
+      "name": "Palette Enforce",
+      "path": "engine/skills/palette_enforce/cli.py",
+      "skillDoc": "engine/skills/palette_enforce/SKILL.md",
+      "cli": "python -m engine.skills.palette_enforce.cli",
+      "description": "Validates rendered frames against approved theme palette, flags off-palette pixels with distance metric"
+    }
+  ],
+  "totalSkills": 12,
+  "motionPacksCount": 3,
+  "utilitySkillsCount": 9
+}

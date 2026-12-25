@@ -1,0 +1,33 @@
+{
+  "name": "ListLoot_Voiceless_60fps_9_1_of_10",
+  "fps": 60,
+  "duration_sec": 30.0,
+  "resolution": "1080x1920",
+  "safe_zone": {
+    "top_px": 180,
+    "bottom_px": 340,
+    "sides_px": 60
+  },
+  "beats": [
+    {
+      "range": "0.0-3.8",
+      "role": "Mystery hook (never spoil #1 in hook or title)"
+    },
+    {
+      "range": "3.8-22.8",
+      "role": "#5 to #2 rapid cuts + rolling odometer + stacking comparison bar"
+    },
+    {
+      "range": "21.5-22.8",
+      "role": "Pre-drop suspense math comparison"
+    },
+    {
+      "range": "22.8-28.0",
+      "role": "#1 beat-drop reveal + rescaled bar dwarfing #2-#5"
+    },
+    {
+      "range": "28.0-30.0",
+      "role": "Comment-bait CTA matching pinned comment"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Dependencies & builds
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+out/
+renders/
+cache/
+
+# Local media & assets (never commit copyrighted packs)
+assets/*
+!assets/README.md
+footage/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+
+# Secrets & local env
+.env
+.env.*
+*.key
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db

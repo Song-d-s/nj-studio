@@ -1,0 +1,413 @@
+{
+  "version": "14.0",
+  "modes": {
+    "voiceless_gaming_short": {
+      "default_aspect": "9:16",
+      "supported_aspects": ["9:16"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "ali_monochrome_pop",
+      "bgm_preferred_tracks": [
+        "assets/audio/bgm_vault/Beat One Drop.mp3",
+        "assets/audio/bgm_vault/Countdown Cut.mp3",
+        "assets/audio/bgm_vault/listloot_02_gaming_bounce.mp3"
+      ],
+      "sfx_groups": [
+        "impacts_and_strobes",
+        "sub_hits",
+        "whips_and_transitions",
+        "ui_clicks",
+        "risers_and_drops"
+      ],
+      "required_modules": [
+        "engine/v13/CreatorRetentionKit.tsx",
+        "engine/v13/AspectSafeBroll.tsx",
+        "engine/audio/silence_drop_master.py",
+        "templates/director_v10/VoicelessGamingShort.tsx",
+        "engine/v13/KineticTransitions.tsx",
+        "engine/v13/PopupEffects.tsx"
+      ],
+      "recommended_utility_skills": [
+        "caption_qa",
+        "generate_cue_sheet",
+        "render_audit",
+        "loudness_normalize",
+        "safe_zone_check",
+        "palette_enforce"
+      ],
+      "rhythmRule": "1.5s beat grid with 0.25s silence drop before #1 hit; whip-pan transitions at 8 frames; captions at y=1248 max",
+      "min_headline_px": 68,
+      "min_label_px": 26,
+      "reference_files": [
+        "renders/listloot_gta6_awards_18s/Gta6Awards18s.tsx",
+        "templates/director_v10/VoicelessGamingShort.tsx"
+      ],
+      "fonts": ["Anton", "PlusJakartaSans", "Caveat"],
+      "camera_rig": "CameraNullRig_SilenceDrop_9x16",
+      "notes": "Driving beat + 0.25s silence drop + punchy yellow #FFD43B active captions ending above y=1248, zero narrator. v13.3 adds kinetic transitions + popup effects."
+    },
+    "saas_fastcut_launch": {
+      "default_aspect": "9:16",
+      "supported_aspects": ["9:16", "16:9"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "linear_saas_launch",
+      "bgm_preferred_tracks": [
+        "assets/audio/bgm_vault/chop_01_apple_vocal_bounce.mp3",
+        "assets/audio/bgm_vault/Across_the_Line.mp3",
+        "assets/audio/bgm_vault/French Touch Launch.mp3"
+      ],
+      "sfx_groups": [
+        "ui_clicks",
+        "ui_pops",
+        "whips_and_transitions",
+        "impacts_and_strobes",
+        "risers"
+      ],
+      "required_modules": [
+        "engine/v13/CreatorStylePresets.ts",
+        "engine/v13/AspectSafeBroll.tsx",
+        "engine/v11/SpeedGraphCurves.ts",
+        "engine/v11/MatchCutMorph.tsx",
+        "engine/v13/KineticTransitions.tsx",
+        "engine/v13/PopupEffects.tsx"
+      ],
+      "recommended_utility_skills": [
+        "caption_qa",
+        "generate_cue_sheet",
+        "render_audit",
+        "loudness_normalize",
+        "safe_zone_check",
+        "palette_enforce",
+        "ai_disclosure"
+      ],
+      "rhythmRule": "2s beat grid with pre-drop vacuum; match-cut morphs on action; cobalt lockup at beat 1",
+      "min_headline_px": 68,
+      "min_label_px": 26,
+      "reference_files": [
+        "renders/flyeng_fastcut_12s/FlyengFastCut12s.tsx",
+        "renders/flyeng_launch/FlyengShowcase20s.tsx"
+      ],
+      "fonts": ["BricolageGrotesque", "PlusJakartaSans", "JetBrainsMono"],
+      "camera_rig": "SpeedGraphCurves_FastCut",
+      "notes": "Real UI captures, 2-frame B&W kinetic strobes, split-screen reveals, cobalt lockup. v13.3 adds kinetic transitions + popup effects."
+    },
+    "cinema_3d_mascot": {
+      "default_aspect": "16:9",
+      "supported_aspects": ["16:9", "9:16"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "devin_nexus_dark",
+      "bgm_preferred_tracks": [
+        "assets/audio/bgm_vault/French Touch Reveal.mp3",
+        "assets/audio/bgm_vault/Neon Dark Disco.mp3",
+        "assets/audio/bgm_vault/Half-Time Reveal.mp3"
+      ],
+      "sfx_groups": [
+        "sub_hits",
+        "whips_and_transitions",
+        "tonal_swells",
+        "cinema_foley",
+        "ui_shines"
+      ],
+      "required_modules": [
+        "engine/v11/ContinuousCamera3D.tsx",
+        "engine/v11/SpeedGraphCurves.ts",
+        "engine/v11/MatchCutMorph.tsx",
+        "public/models/NJStudio_NJBot_Rigged_v1.glb",
+        "engine/v13/ZoomCameraFX.tsx"
+      ],
+      "recommended_utility_skills": [
+        "render_audit",
+        "loudness_normalize",
+        "sync_offset_calc",
+        "safe_zone_check",
+        "palette_enforce",
+        "ai_disclosure"
+      ],
+      "rhythmRule": "3s cinematic beats with motivated camera drift; zero static frames >2.2s; TiltedMacroDOFStage on hero shots",
+      "min_headline_px": 84,
+      "min_label_px": 26,
+      "reference_files": [
+        "renders/cinema_16x9/CinemaNullShowcase.tsx",
+        "public/models/NJStudio_NJBot_Rigged_v1.glb"
+      ],
+      "fonts": ["BricolageGrotesque", "PlusJakartaSans", "InstrumentSerif"],
+      "camera_rig": "ContinuousCamera3D_NullRig",
+      "notes": "NJStudio_NJBot_Rigged_v1.glb, unified ContinuousCamera3D Null Rig + SpeedGraphCurves + MatchCutMorph + 3D-tilted showcase monitors. v13.3 adds ZoomCameraFX."
+    },
+    "dev_stat_showcase": {
+      "default_aspect": "16:9",
+      "supported_aspects": ["16:9", "9:16"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "iman_obsidian_gold",
+      "bgm_preferred_tracks": [
+        "assets/audio/bgm_vault/Nylon Luxury.mp3",
+        "assets/audio/bgm_vault/2-Step Demo.mp3",
+        "assets/audio/bgm_vault/Peak_Velocity.mp3"
+      ],
+      "sfx_groups": [
+        "mechanical_clicks",
+        "data_collect",
+        "ui_pops",
+        "whooshes",
+        "ui_notifications"
+      ],
+      "required_modules": [
+        "engine/v13/CreatorRetentionKit.tsx",
+        "engine/v13/AspectSafeBroll.tsx",
+        "engine/v11/SpeedGraphCurves.ts",
+        "engine/v13/KineticTransitions.tsx",
+        "engine/v13/PopupEffects.tsx"
+      ],
+      "recommended_utility_skills": [
+        "caption_qa",
+        "generate_cue_sheet",
+        "render_audit",
+        "loudness_normalize",
+        "safe_zone_check",
+        "palette_enforce"
+      ],
+      "rhythmRule": "2s stat-pop grid; AnimatedChecklistCard on beat; GlassStatPopup for metrics; counters land on spoken word",
+      "min_headline_px": 84,
+      "min_label_px": 26,
+      "reference_files": [
+        "renders/nikhil_dev_showcase_16s/DevShowcase16s.tsx",
+        "renders/nikhil_forma_monolith_8s/NikhilMonolith8s.tsx"
+      ],
+      "fonts": ["SpaceGrotesk", "PlusJakartaSans", "InstrumentSerif"],
+      "camera_rig": "Isometric3D_StatStage",
+      "notes": "Animated counters, live GitHub/LeetCode/code cards, Forma 3D desk props. v13.3 adds kinetic transitions + popup effects."
+    },
+    "investigative_dossier": {
+      "default_aspect": "9:16",
+      "supported_aspects": ["9:16", "16:9"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "vox_paper_doc",
+      "bgm_preferred_tracks": [
+        "assets/audio/bgm_vault/zeroday_01_tension_pulse.mp3",
+        "assets/audio/bgm_vault/zeroday_02_cyber_thriller.mp3",
+        "assets/audio/bgm_vault/zeroday_03_financial_empire.mp3"
+      ],
+      "sfx_groups": [
+        "tactile_paper",
+        "marker_strokes",
+        "tension_and_tickers",
+        "camera_shutters",
+        "sub_hits"
+      ],
+      "required_modules": [
+        "engine/v13/CreatorRetentionKit.tsx",
+        "engine/v13/AspectSafeBroll.tsx",
+        "engine/director/layout_guard.ts",
+        "engine/v13/KineticTransitions.tsx",
+        "engine/v13/PopupEffects.tsx",
+        "engine/v13/ZoomCameraFX.tsx"
+      ],
+      "recommended_utility_skills": [
+        "caption_qa",
+        "generate_cue_sheet",
+        "render_audit",
+        "loudness_normalize",
+        "sync_offset_calc",
+        "safe_zone_check",
+        "ai_disclosure",
+        "palette_enforce"
+      ],
+      "rhythmRule": "2.5s dossier beats; WordHighlight on evidence; IrisPortalTransition for map callouts; VoxHighlighterSwipe for headlines",
+      "min_headline_px": 68,
+      "min_label_px": 26,
+      "reference_files": [
+        "renders/zeroday_lore/lore_004_palantir/remotion_app/src/PalantirLoreComposition.tsx",
+        "projects/zeroday-lore/lore-002-tiktok-ban/src/Lore002Short.tsx"
+      ],
+      "fonts": ["Syne", "PlusJakartaSans", "InstrumentSerif"],
+      "camera_rig": "EvidenceBoard_RackFocus",
+      "notes": "ZeroDay Lore dark editorial, evidence board reveals, map callouts, paper/stamp foley SFX. v13.3 adds full motion pack suite."
+    },
+    "sim_3d_whatif": {
+      "default_aspect": "9:16",
+      "supported_aspects": ["9:16"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "devin_nexus_dark",
+      "bgm_preferred_tracks": [
+        "assets/audio/bgm_vault/Clockwork Tension.mp3",
+        "assets/audio/bgm_vault/Glitch Escalation.mp3",
+        "assets/audio/bgm_vault/level99_02_curiosity_twist.mp3"
+      ],
+      "sfx_groups": [
+        "gear_mechanical",
+        "risers_and_drops",
+        "impacts_and_strobes",
+        "data_collect",
+        "whooshes"
+      ],
+      "required_modules": [
+        "templates/director_v10/RuleBreak3DStage.tsx",
+        "engine/v11/ContinuousCamera3D.tsx",
+        "engine/v13/AspectSafeBroll.tsx",
+        "engine/v13/ZoomCameraFX.tsx"
+      ],
+      "recommended_utility_skills": [
+        "render_audit",
+        "loudness_normalize",
+        "sync_offset_calc",
+        "safe_zone_check",
+        "palette_enforce",
+        "ai_disclosure"
+      ],
+      "rhythmRule": "2s diorama beats; CrashZoomImpact on reveal; 3D stage rotate on beat; 4-layer pixel atmosphere",
+      "min_headline_px": 68,
+      "min_label_px": 26,
+      "reference_files": [
+        "templates/director_v10/RuleBreak3DStage.tsx",
+        "projects/level-99-brain/l99b-001-hum-nose/src/L99B001Composition.tsx"
+      ],
+      "fonts": ["BricolageGrotesque", "PlusJakartaSans", "InstrumentSerif"],
+      "camera_rig": "RuleBreak3DStage_MultiAngle",
+      "notes": "RuleBreak Sim multi-angle 3D dioramas, clean telemetry HUD. v13.3 adds ZoomCameraFX."
+    },
+    "creator_talking_head": {
+      "default_aspect": "9:16",
+      "supported_aspects": ["9:16"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "apple_editorial_ugc",
+      "bgm_preferred_tracks": [
+        "instagram/bgm/reel2-bgm.mp4",
+        "assets/audio/bgm_vault/creator_01_mkbhd_tech.mp3",
+        "assets/audio/bgm_vault/Editorial Motion.mp3"
+      ],
+      "sfx_groups": [
+        "creator_ui_foley",
+        "ui_pops",
+        "ui_flips",
+        "air_whooshes",
+        "ui_clicks",
+        "money_finance"
+      ],
+      "required_modules": [
+        "engine/v14/pregrade_ugc.py",
+        "engine/v14/SurgicalSplitScreen.tsx",
+        "engine/v14/LiveIndianAppCard.tsx",
+        "engine/v14/HinglishKaraokeCaptions.tsx",
+        "engine/v14/SocialProofCTA.tsx",
+        "engine/v14/AppleNotificationBanner.tsx",
+        "engine/director/layout_guard.ts"
+      ],
+      "recommended_utility_skills": [
+        "caption_qa",
+        "generate_cue_sheet",
+        "render_audit",
+        "loudness_normalize",
+        "sync_offset_calc",
+        "safe_zone_check",
+        "ai_disclosure",
+        "palette_enforce"
+      ],
+      "rhythmRule": "OS v14.0 70/30 rule: 70% full-screen speaker + 30% surgical split-screen proof bursts (2.8s-3.5s each); captions strictly y=40..1248; ambient blurred footage below y=1248",
+      "min_headline_px": 68,
+      "min_label_px": 26,
+      "reference_files": [
+        "instagram/reels/reel_02_upi_leaks/output/riyatech-reel2-hinglish-claude.mp4",
+        "engine/v14/index.ts"
+      ],
+      "fonts": ["BricolageGrotesque", "PlusJakartaSans", "InstrumentSerif"],
+      "camera_rig": "TalkingHead_v14_AppleEditorial",
+      "notes": "Upgraded in OS v14.0 to route 9:16 creator Reels to apple_editorial_ugc with Sony FX3 pre-grade + Faster-Whisper Romanized Hinglish pipeline."
+    },
+    "ugc_editorial_reel": {
+      "default_aspect": "9:16",
+      "supported_aspects": ["9:16"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "apple_editorial_ugc",
+      "bgm_preferred_tracks": [
+        "instagram/bgm/reel2-bgm.mp4",
+        "assets/audio/bgm_vault/creator_01_mkbhd_tech.mp3",
+        "assets/audio/bgm_vault/Editorial Motion.mp3"
+      ],
+      "sfx_groups": [
+        "creator_ui_foley",
+        "ui_pops",
+        "ui_clicks",
+        "air_whooshes",
+        "money_finance"
+      ],
+      "required_modules": [
+        "engine/v14/pregrade_ugc.py",
+        "engine/v14/AppleNotificationBanner.tsx",
+        "engine/v14/SurgicalSplitScreen.tsx",
+        "engine/v14/LiveIndianAppCard.tsx",
+        "engine/v14/HinglishKaraokeCaptions.tsx",
+        "engine/v14/SocialProofCTA.tsx",
+        "engine/director/layout_guard.ts"
+      ],
+      "recommended_utility_skills": [
+        "caption_qa",
+        "generate_cue_sheet",
+        "render_audit",
+        "loudness_normalize",
+        "safe_zone_check",
+        "palette_enforce"
+      ],
+      "rhythmRule": "70% full-screen UGC speaker / 30% surgical 50/50 split-screen light-mode Apple UI proofs (2.8s-3.5s max); Romanized Hinglish karaoke; stills-first 3x2 preview gate",
+      "min_headline_px": 62,
+      "min_label_px": 24,
+      "reference_files": [
+        "instagram/reels/reel_02_upi_leaks/output/riyatech-reel2-hinglish-claude.mp4",
+        "engine/v14/index.ts"
+      ],
+      "fonts": ["BricolageGrotesque", "PlusJakartaSans", "InstrumentSerif"],
+      "camera_rig": "UGC_Editorial_70_30",
+      "notes": "OS v14.0 Mode #9 for viral consumer/fintech AI UGC Reels using Sony FX3 pre-grade, Faster-Whisper Romanized Hinglish captions, light-mode frosted Apple glass, and zero black void below y=1248."
+    },
+    "code_2d_explainer": {
+      "default_aspect": "16:9",
+      "supported_aspects": ["16:9", "9:16"],
+      "fps": 60,
+      "lufs_target": -14.0,
+      "style_preset": "linear_saas_launch",
+      "bgm_preferred_tracks": [
+        "assets/audio/bgm_vault/explainer_01_smart_lofi.mp3",
+        "assets/audio/bgm_vault/Keynote Focus.mp3",
+        "assets/audio/bgm_vault/Editorial Motion.mp3"
+      ],
+      "sfx_groups": [
+        "mechanical_clicks",
+        "ui_foley",
+        "marker_strokes",
+        "whooshes",
+        "ui_notifications"
+      ],
+      "required_modules": [
+        "engine/v13/CreatorRetentionKit.tsx",
+        "engine/v13/AspectSafeBroll.tsx",
+        "engine/v11/SpeedGraphCurves.ts",
+        "engine/v13/KineticTransitions.tsx",
+        "engine/v13/PopupEffects.tsx"
+      ],
+      "recommended_utility_skills": [
+        "caption_qa",
+        "generate_cue_sheet",
+        "render_audit",
+        "loudness_normalize",
+        "safe_zone_check",
+        "palette_enforce"
+      ],
+      "rhythmRule": "2s diagram beats; SplitWipeTransition between sections; FloatingProofPill for key concepts; kinetic type on action",
+      "min_headline_px": 84,
+      "min_label_px": 26,
+      "reference_files": [
+        "renders/nikhil_explainer_9s/NikhilExplainer9s.tsx",
+        "templates/director_v10/DirectorLaunch16x9.tsx"
+      ],
+      "fonts": ["BricolageGrotesque", "PlusJakartaSans", "JetBrainsMono"],
+      "camera_rig": "Vector2D_DiagramStage",
+      "notes": "Vector motion graphics, cyber terminal, retro OS, cutaway/map diagrams. v13.3 adds kinetic transitions + popup effects."
+    }
+  }
+}

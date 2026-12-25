@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://elovient.local/schemas/director_cut.schema.json",
+  "title": "NJ Studio OS v7.1 Director Cut",
+  "description": "Pass 1 directorial blueprint consumed frame-for-frame by Pass 2 execution.",
+  "type": "object",
+  "required": ["project_meta", "global_grade", "pacing_arc", "shots"],
+  "properties": {
+    "project_meta": {
+      "type": "object",
+      "required": ["episode_id", "channel", "engine", "fps", "aspect", "total_duration_s"],
+      "properties": {
+        "episode_id": { "type": "string", "minLength": 1 },
+        "channel": { "type": "string", "enum": ["@Listloot120", "@ZeroDayLoreHQ", "@Level99Brain", "Portfolio"] },
+        "engine": { "type": "string", "enum": ["remotion", "hyperframes", "concat+remotion"] },
+        "fps": { "type": "integer", "enum": [60, 30] },
+        "aspect": { "type": "string", "enum": ["9:16", "16:9", "4:5", "1:1"] },
+        "total_duration_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 120 },
+        "style_pack": { "type": "string" },
+        "requires_polarity_flip": { "type": "boolean" }
+      }
+    },
+    "global_grade": {
+      "type": "object",
+      "required": ["lut_or_palette", "grain_opacity", "contrast_target"],
+      "properties": {
+        "lut_or_palette": { "type": "string" },
+        "grain_opacity": { "type": "number", "minimum": 0, "maximum": 0.35 },
+        "contrast_target": { "type": "string" }
+      }
+    },
+    "pacing_arc": {
+      "type": "object",
+      "required": ["hook_end_s", "climax_start_s", "avg_shot_s"],
+      "properties": {
+        "hook_end_s": { "type": "number", "minimum": 0 },
+        "climax_start_s": { "type": "number", "minimum": 0 },
+        "avg_shot_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 2.2 }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id", "beat", "start_s", "end_s", "duration_s",
+          "trigger_word", "source_clip", "clip_in_s", "clip_out_s",
+          "shot_type", "crop_anchor", "camera_motion", "speed_curve",
+          "transition_in", "hero_text", "sfx_cues", "pre_drop_vacuum_s", "mute_test_intent"
+        ],
+        "properties": {
+          "shot_id": { "type": "string", "minLength": 1 },
+          "beat": { "type": "string" },
+          "start_s": { "type": "number", "minimum": 0 },
+          "end_s": { "type": "number", "exclusiveMinimum": 0 },
+          "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+          "trigger_word": { "type": "string" },
+          "source_clip": { "type": "string" },
+          "clip_in_s": { "type": "number", "minimum": 0 },
+          "clip_out_s": { "type": "number", "minimum": 0 },
+          "shot_type": {
+            "type": "string",
+            "enum": ["wide_establish", "medium_action", "tight_punch_in", "detail_insert", "hero_slowmo_hold"]
+          },
+          "crop_anchor": {
+            "type": "object",
+            "required": ["x", "y", "scale"],
+            "properties": {
+              "x": { "type": "number", "minimum": 0, "maximum": 1 },
+              "y": { "type": "number", "minimum": 0, "maximum": 1 },
+              "scale": { "type": "number", "minimum": 1.0, "maximum": 2.0 }
+            }
+          },
+          "camera_motion": {
+            "type": "object",
+            "required": ["type", "scale_delta", "pan_delta_norm"],
+            "properties": {
+              "type": { "type": "string" },
+              "scale_delta": { "type": "number", "minimum": 0 },
+              "pan_delta_norm": { "type": "number", "minimum": 0 },
+              "handheld_px": { "type": "number", "minimum": 0 },
+              "disableDepthDrift": { "type": "boolean" }
+            }
+          },
+          "speed_curve": {
+            "type": "object",
+            "required": ["active", "start_rate", "end_rate"],
+            "properties": {
+              "active": { "type": "boolean" },
+              "start_rate": { "type": "number", "exclusiveMinimum": 0 },
+              "end_rate": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          },
+          "transition_in": { "type": "string" },
+          "hero_text": {
+            "type": ["object", "null"],
+            "required": ["text", "hold_s"],
+            "properties": {
+              "text": { "type": "string" },
+              "in_s": { "type": "number", "minimum": 0, "maximum": 10 },
+                "hold_s": { "type": "number", "minimum": 0 },
+              "position_y": { "type": "number" }
+            }
+          },
+          "sfx_cues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["stem", "offset_from_cut_s", "gain_db"],
+              "properties": {
+                "stem": { "type": "string" },
+                "offset_from_cut_s": { "type": "number" },
+                "gain_db": { "type": "number", "maximum": -1 }
+              }
+            }
+          },
+          "pre_drop_vacuum_s": { "type": "number", "minimum": 0 },
+          "polarity_flip": { "type": "boolean" },
+          "background_dof_blur": { "type": "number", "minimum": 0, "maximum": 12 },
+          "prop_events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time_s": { "type": "number", "minimum": 0 },
+                "offset_s": { "type": "number" },
+                "verb": { "type": "string" },
+                "prop": { "type": "string" },
+                "action": { "type": "string" }
+              }
+            }
+          },
+          "mute_test_intent": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

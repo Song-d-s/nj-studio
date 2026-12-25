@@ -1,0 +1,16 @@
+{
+  "name": "Silence_Pocket_Drop_Recipe",
+  "target_lufs": -14.0,
+  "true_peak_dbtp": -1.5,
+  "recipe": {
+    "silence_duration_sec": 0.25,
+    "bgm_duck_db": -38.0,
+    "lowpass_hz": 380,
+    "dry_click_offset_before_drop_sec": 0.12,
+    "drop_layers": [
+      "drop_sub_808_boom.wav",
+      "2-frame white visual flash",
+      "overlay_radial_shockwave_ring_60fps.mp4"
+    ]
+  }
+}
