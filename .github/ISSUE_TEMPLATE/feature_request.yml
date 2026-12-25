@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a new motion primitive, audio utility, skill, or blueprint.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem or idea
+      description: What workflow or visual capability would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the component, script, or skill shape you have in mind.
+    validations:
+      required: false

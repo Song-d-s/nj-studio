@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a reproducible bug in NJ Studio engine scripts or primitives.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear summary of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `python engine/...`
+        2. Observe error...
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS:
+        - Python version:
+        - Node.js version:
+        - FFmpeg version:
+    validations:
+      required: true
